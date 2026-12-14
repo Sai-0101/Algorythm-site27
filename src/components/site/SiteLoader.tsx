@@ -5,7 +5,9 @@ import { activeSet, frameUrl } from "@/lib/frames"
 // scroll. Every frame lands in the browser cache, which makes the scroll start
 // on a loaded page instead of a loading one.
 
-const CONCURRENCY = 6
+// Netlify and most hosts serve over HTTP/2, which carries many files over one
+// connection, so a wider window finishes the preload sooner on a cold cache.
+const CONCURRENCY = 10
 const SAFETY_MS = 15000
 
 export default function SiteLoader() {

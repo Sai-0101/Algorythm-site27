@@ -1,7 +1,7 @@
 {
     "headers": [
         {
-            "source": "/frames/(.*)",
+            "source": "/frames-film/(.*)",
             "headers": [
                 {
                     "key": "Cache-Control",
@@ -10,7 +10,7 @@
             ]
         },
         {
-            "source": "/frames-mobile/(.*)",
+            "source": "/frames-film-portrait/(.*)",
             "headers": [
                 {
                     "key": "Cache-Control",

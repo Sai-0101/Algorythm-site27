@@ -4,8 +4,13 @@
 
 export type FrameSet = { base: string; ext: string; count: number }
 
-export const LANDSCAPE: FrameSet = { base: "/frames-film/frame_", ext: ".webp", count: 848 }
-export const PORTRAIT: FrameSet = { base: "/frames-film-portrait/frame_", ext: ".webp", count: 848 }
+// Bump this number when the images are re-encoded. The frames are cached for a
+// year, so a new number is the only way to make browsers fetch the new ones.
+const VERSION = "1"
+const EXT = `.webp?v=${VERSION}`
+
+export const LANDSCAPE: FrameSet = { base: "/frames-film/frame_", ext: EXT, count: 848 }
+export const PORTRAIT: FrameSet = { base: "/frames-film-portrait/frame_", ext: EXT, count: 848 }
 
 export const frameUrl = (set: FrameSet, index: number) =>
   `${set.base}${String(index + 1).padStart(3, "0")}${set.ext}`
