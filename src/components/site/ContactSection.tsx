@@ -96,7 +96,7 @@ export function ContactSection() {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-paper/10 bg-ink">
+    <footer className="border-t border-paper/10 bg-transparent">
       <div className="mx-auto w-full max-w-7xl px-5 py-12 sm:px-8">
         <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
           <div className="max-w-sm">

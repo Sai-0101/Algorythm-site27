@@ -42,6 +42,8 @@ export type PolaroidLineCarouselProps = {
   string?: string
   background?: string
   ink?: string
+  /** Optional external 0..1 progress (e.g. from page scroll) to scrub the line. */
+  scrollProgress?: number
   onChange?: (index: number) => void
   className?: string
   style?: React.CSSProperties
@@ -270,6 +272,7 @@ export default function PolaroidLineCarousel({
   string = "#8a7f72",
   background = "var(--color-background, #efece6)",
   ink = "var(--color-foreground, #161513)",
+  scrollProgress,
   onChange,
   className,
   style,
@@ -312,9 +315,13 @@ export default function PolaroidLineCarousel({
 
   // keep the target on the active print when the spacing changes
   React.useEffect(() => {
+    if (scrollProgress !== undefined) {
+      sim.current.target = clamp(scrollProgress, 0, 1) * Math.max(0, n - 1) * spacing
+      return
+    }
     sim.current.target = activeRef.current * spacing
     sim.current.off = activeRef.current * spacing
-  }, [spacing])
+  }, [spacing, scrollProgress, n])
 
   React.useEffect(() => {
     onChange?.(active)

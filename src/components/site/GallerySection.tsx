@@ -1,12 +1,33 @@
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react"
 import { GALLERY } from "@/content/algorhythm"
 import PolaroidLineCarousel, { pad2, type Slide } from "@/components/ui/polaroid-line-carousel"
 import SectionHeading from "./SectionHeading"
 
 export default function GallerySection() {
+  const sectionRef = useRef<HTMLElement>(null)
   const [activeIndex, setActiveIndex] = useState(0)
+  const [scrollProgress, setScrollProgress] = useState(0)
   const [openIndex, setOpenIndex] = useState<number | null>(null)
+
+  useEffect(() => {
+    const update = () => {
+      const el = sectionRef.current
+      if (!el) return
+      const rect = el.getBoundingClientRect()
+      const pinDistance = Math.max(1, el.offsetHeight - window.innerHeight)
+      const progress = Math.min(1, Math.max(0, -rect.top / pinDistance))
+      setScrollProgress(progress)
+    }
+
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+    }
+  }, [])
 
   const slides: Slide[] = useMemo(
     () =>
@@ -40,36 +61,43 @@ export default function GallerySection() {
   return (
     <section
       id="gallery"
-      className="scroll-mt-20 border-t border-paper/10 py-20 sm:py-28"
+      ref={sectionRef}
+      data-scroll-pin="true"
+      className="relative scroll-mt-20 border-t border-paper/10"
+      style={{ minHeight: "360vh" }}
     >
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading
-            title="Photos from the festival floor"
-            description="Twenty frames. Drag the line or use the arrows to browse."
-          />
-          <button
-            type="button"
-            onClick={() => setOpenIndex(activeIndex)}
-            className="inline-flex items-center gap-2 border border-paper/15 bg-surface px-4 py-2.5 text-xs font-medium uppercase tracking-widest text-paper/80 transition hover:border-paper/40 hover:text-paper"
-          >
-            <Expand className="h-3.5 w-3.5" aria-hidden="true" />
-            View full size
-          </button>
+      <div className="sticky top-0 flex min-h-screen flex-col justify-center py-16 sm:py-20">
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading
+              title="Photos from the festival floor"
+              description="Twenty frames. Scroll down to browse the line, or drag and click."
+            />
+            <button
+              type="button"
+              onClick={() => setOpenIndex(activeIndex)}
+              className="inline-flex items-center gap-2 border border-paper/15 bg-surface px-4 py-2.5 text-xs font-medium uppercase tracking-widest text-paper/80 transition hover:border-paper/40 hover:text-paper"
+            >
+              <Expand className="h-3.5 w-3.5" aria-hidden="true" />
+              View full size
+            </button>
+          </div>
         </div>
-      </div>
 
-      <PolaroidLineCarousel
-        slides={slides}
-        height="clamp(460px, 68vh, 640px)"
-        cardWidth={280}
-        background="transparent"
-        ink="#f4ede1"
-        string="rgba(244, 237, 225, 0.28)"
-        onChange={setActiveIndex}
-        ariaLabel="Festival photos polaroid line carousel"
-        className="mt-8"
-      />
+        <PolaroidLineCarousel
+          slides={slides}
+          height="clamp(440px, 64vh, 600px)"
+          cardWidth={280}
+          autoplay={0}
+          scrollProgress={scrollProgress}
+          background="transparent"
+          ink="#f4ede1"
+          string="rgba(244, 237, 225, 0.28)"
+          onChange={setActiveIndex}
+          ariaLabel="Festival photos polaroid line carousel"
+          className="mt-6"
+        />
+      </div>
 
       {openIndex !== null && (
         <div
