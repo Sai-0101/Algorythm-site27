@@ -1,10 +1,23 @@
-import { useCallback, useEffect, useState } from "react"
-import { ChevronLeft, ChevronRight, X } from "lucide-react"
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react"
 import { GALLERY } from "@/content/algorhythm"
+import PolaroidLineCarousel, { pad2, type Slide } from "@/components/ui/polaroid-line-carousel"
 import SectionHeading from "./SectionHeading"
 
 export default function GallerySection() {
+  const [activeIndex, setActiveIndex] = useState(0)
   const [openIndex, setOpenIndex] = useState<number | null>(null)
+
+  const slides: Slide[] = useMemo(
+    () =>
+      GALLERY.map((item, i) => ({
+        image: item.src,
+        title: `Frame ${pad2(i + 1)}`,
+        caption: item.alt,
+        alt: item.alt,
+      })),
+    [],
+  )
 
   const close = useCallback(() => setOpenIndex(null), [])
   const step = useCallback((delta: number) => {
@@ -30,35 +43,33 @@ export default function GallerySection() {
       className="scroll-mt-20 border-t border-paper/10 py-20 sm:py-28"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <SectionHeading
-          title="Photos from the festival floor"
-          description="Twenty frames. Select one to open it full size."
-        />
-
-        <div className="mt-12 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-          {GALLERY.map((item, index) => (
-            <button
-              key={item.src}
-              type="button"
-              onClick={() => setOpenIndex(index)}
-              aria-label={`Open ${item.alt}`}
-              className="relative aspect-square overflow-hidden bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
-            >
-              <img
-                src={item.src}
-                srcSet={`${item.srcSmall} 400w, ${item.src} 800w`}
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                alt={item.alt}
-                width={800}
-                height={533}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
-            </button>
-          ))}
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionHeading
+            title="Photos from the festival floor"
+            description="Twenty frames. Drag the line or use the arrows to browse."
+          />
+          <button
+            type="button"
+            onClick={() => setOpenIndex(activeIndex)}
+            className="inline-flex items-center gap-2 border border-paper/15 bg-surface px-4 py-2.5 text-xs font-medium uppercase tracking-widest text-paper/80 transition hover:border-paper/40 hover:text-paper"
+          >
+            <Expand className="h-3.5 w-3.5" aria-hidden="true" />
+            View full size
+          </button>
         </div>
       </div>
+
+      <PolaroidLineCarousel
+        slides={slides}
+        height="clamp(460px, 68vh, 640px)"
+        cardWidth={280}
+        background="transparent"
+        ink="#f4ede1"
+        string="rgba(244, 237, 225, 0.28)"
+        onChange={setActiveIndex}
+        ariaLabel="Festival photos polaroid line carousel"
+        className="mt-8"
+      />
 
       {openIndex !== null && (
         <div
