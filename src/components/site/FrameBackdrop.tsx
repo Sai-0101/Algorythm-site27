@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { LANDSCAPE, PORTRAIT, frameUrl, type FrameSet } from "@/lib/frames"
 
 // The festival footage is a still-frame sequence: a ship leaves an airlock and
 // travels out through the solar system. It runs behind the whole page, and the
@@ -6,11 +7,6 @@ import { useEffect, useRef, useState } from "react"
 //
 // Smoothness rule: the main thread only draws. All fetching and decoding runs
 // in a worker, so the browser never stalls the scroll to unpack a frame.
-
-type FrameSet = { base: string; ext: string; count: number }
-
-const LANDSCAPE: FrameSet = { base: "/frames-film/frame_", ext: ".webp", count: 848 }
-const PORTRAIT: FrameSet = { base: "/frames-film-portrait/frame_", ext: ".webp", count: 848 }
 
 const CHAPTERS: Array<{ max: number; label: string }> = [
   { max: 0.11, label: "Airlock depressurization" },
@@ -81,6 +77,7 @@ self.onmessage = (event) => {
 export default function FrameBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const chapterRef = useRef<HTMLSpanElement>(null)
+  const labelRef = useRef<HTMLParagraphElement>(null)
   const [ready, setReady] = useState(false)
   const [portrait, setPortrait] = useState(
     () => typeof window !== "undefined" && window.innerHeight > window.innerWidth,
@@ -117,6 +114,7 @@ export default function FrameBackdrop() {
     let needsDraw = false
     let requested = -1
     let firstFrame = false
+    let labelShown = true
 
     const frames = new Map<number, ImageBitmap>()
 
@@ -153,8 +151,7 @@ export default function FrameBackdrop() {
     // Fallback for a browser without workers: decode on the main thread, but
     // only for the frames nearest the scroll position.
     const decodeHere = (index: number) => {
-      const path = `${set.base}${String(index + 1).padStart(3, "0")}${set.ext}`
-      void fetch(path)
+      void fetch(frameUrl(set, index))
         .then((response) => (response.ok ? response.blob() : null))
         .then(async (blob) => {
           if (!blob || cancelled) return
@@ -275,6 +272,13 @@ export default function FrameBackdrop() {
         requestWindow(index)
         evict(index)
       }
+      // The chapter line belongs to the opening frame only; past the hero it
+      // would sit on top of body copy.
+      const showLabel = window.scrollY < window.innerHeight * 0.8
+      if (showLabel !== labelShown && labelRef.current) {
+        labelShown = showLabel
+        labelRef.current.style.opacity = showLabel ? "1" : "0"
+      }
       rafId = requestAnimationFrame(tick)
     }
 
@@ -333,7 +337,10 @@ export default function FrameBackdrop() {
       />
       {/* Flat scrim: the footage stays a background, and the copy stays readable. */}
       <div className="absolute inset-0 bg-ink/[0.68]" />
-      <p className="absolute bottom-5 left-[clamp(16px,5vw,64px)] hidden text-[12px] text-paper/45 sm:block">
+      <p
+        ref={labelRef}
+        className="absolute bottom-5 left-[clamp(16px,5vw,64px)] hidden text-[12px] text-paper/45 transition-opacity duration-500 sm:block"
+      >
         <span ref={chapterRef}>Airlock depressurization</span>
       </p>
     </div>

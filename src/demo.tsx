@@ -1,4 +1,5 @@
 import FrameBackdrop from "@/components/site/FrameBackdrop"
+import SiteLoader from "@/components/site/SiteLoader"
 import SiteHero from "@/components/site/SiteHero"
 import SiteNav from "@/components/site/SiteNav"
 import AboutSection from "@/components/site/AboutSection"
@@ -30,6 +31,8 @@ export default function Demo({ onNavigate }: { onNavigate?: (path: string) => vo
         <ContactSection />
         <SiteFooter />
       </div>
+
+      <SiteLoader />
     </main>
   )
 }
