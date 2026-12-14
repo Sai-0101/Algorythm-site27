@@ -1,4 +1,4 @@
-import { ArrowUpRight, Instagram, Mail, MapPin, Phone } from "lucide-react"
+import { Instagram } from "lucide-react"
 import { COMMITTEE, EVENTS, FESTIVAL, NAV_ITEMS } from "@/content/algorhythm"
 import SectionHeading from "./SectionHeading"
 
@@ -6,49 +6,42 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-20 border-t border-white/10 bg-[#05070d] py-20 sm:py-28"
+      className="scroll-mt-20 border-t border-paper/10 py-20 sm:py-28"
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-6">
           <SectionHeading
-            index="08"
-            kicker="Secure channel open"
             title="Talk to the Technical Council"
-            description="Questions about an event, a team, or the festival itself? Use the direct links below."
+            description="Questions about an event or a team? Use the links below."
           />
 
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={`mailto:${COMMITTEE[0].email}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-amber-300 px-5 py-3 text-sm font-semibold text-[#05070d] transition hover:bg-amber-200"
+              className="inline-flex min-h-11 items-center bg-ember px-5 py-3 text-sm font-semibold text-[#0a0908] transition hover:bg-emberlight"
             >
-              <Mail className="h-4 w-4" />
               Email the Secretary
             </a>
             <a
               href="#events"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-white/80 transition hover:border-white/30 hover:text-white"
+              className="inline-flex min-h-11 items-center border border-paper/20 px-5 py-3 text-sm font-semibold text-paper/85 transition hover:border-paper/50 hover:text-paper"
             >
               Register for an event
-              <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="mt-8 border-t border-paper/15">
             {COMMITTEE.map((member) => (
               <div
                 key={member.email}
-                className="rounded-xl border border-white/10 bg-white/[0.025] px-4 py-3"
+                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-paper/10 py-3.5"
               >
-                <p className="text-sm font-semibold text-white">{member.name}</p>
-                <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/35">
-                  {member.role}
-                </p>
+                <span className="text-sm font-medium text-paper">{member.name}</span>
+                <span className="text-[13px] text-paper/55">{member.role}</span>
                 <a
                   href={`tel:${member.phone.replace(/\s/g, "")}`}
-                  className="mt-2 flex items-center gap-1.5 text-[11px] text-white/55 transition hover:text-amber-300"
+                  className="w-full text-[13px] text-paper/65 underline decoration-paper/20 underline-offset-4 transition hover:text-paper hover:decoration-paper/60 sm:w-auto"
                 >
-                  <Phone className="h-3 w-3" />
                   {member.phone}
                 </a>
               </div>
@@ -57,58 +50,42 @@ export function ContactSection() {
         </div>
 
         <div className="lg:col-span-6">
-          <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 sm:p-7">
-            <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.24em] text-white/40">
-              <MapPin className="h-3.5 w-3.5 text-amber-300/80" />
-              Host institute
-            </div>
-            <p className="mt-3 text-lg font-bold tracking-tight text-white">
+          <div className="border-t border-paper/15 pt-5">
+            <p className="text-[13px] text-paper/55">Host institute</p>
+            <p className="mt-1 text-lg font-semibold tracking-[-0.01em] text-paper">
               {FESTIVAL.organisation}
             </p>
-            <p className="text-sm text-white/55">{FESTIVAL.city}, India</p>
+            <p className="text-sm text-paper/60">{FESTIVAL.city}, India</p>
 
-            <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/10 pt-5">
+            <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-paper/10 pt-5">
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/35">
-                  Festival
-                </p>
-                <p className="mt-1 text-sm font-semibold text-white">{FESTIVAL.edition}</p>
+                <dt className="text-[13px] text-paper/55">Festival</dt>
+                <dd className="mt-0.5 text-sm font-medium text-paper">{FESTIVAL.edition}</dd>
               </div>
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/35">
-                  Date
-                </p>
-                <p className="mt-1 text-sm font-semibold text-white">{FESTIVAL.dateLabel}</p>
+                <dt className="text-[13px] text-paper/55">Date</dt>
+                <dd className="mt-0.5 text-sm font-medium text-paper">{FESTIVAL.dateLabel}</dd>
               </div>
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/35">
-                  Start
-                </p>
-                <p className="mt-1 text-sm font-semibold text-white">
+                <dt className="text-[13px] text-paper/55">Start</dt>
+                <dd className="mt-0.5 text-sm font-medium text-paper">
                   {FESTIVAL.startTime} {FESTIVAL.timeZone}
-                </p>
+                </dd>
               </div>
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/35">
-                  Events
-                </p>
-                <p className="mt-1 text-sm font-semibold text-white">{EVENTS.length}</p>
+                <dt className="text-[13px] text-paper/55">Events</dt>
+                <dd className="mt-0.5 text-sm font-medium text-paper">{EVENTS.length}</dd>
               </div>
-            </div>
+            </dl>
 
             <a
               href={FESTIVAL.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/30 px-4 py-3 transition hover:border-amber-300/30 hover:bg-black/40"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper/70 transition hover:text-ember"
             >
-              <span className="flex items-center gap-2.5">
-                <Instagram className="h-4 w-4 text-amber-300/80" />
-                <span className="text-sm font-medium text-white/80">
-                  {FESTIVAL.social.instagramHandle}
-                </span>
-              </span>
-              <ArrowUpRight className="h-4 w-4 text-white/35" />
+              <Instagram aria-hidden="true" className="h-4 w-4" />
+              {FESTIVAL.social.instagramHandle}
             </a>
           </div>
         </div>
@@ -119,59 +96,57 @@ export function ContactSection() {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-white/10 bg-[#03050a]">
+    <footer className="border-t border-paper/10 bg-ink">
       <div className="mx-auto w-full max-w-7xl px-5 py-12 sm:px-8">
         <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
           <div className="max-w-sm">
             <div className="flex items-center gap-3">
-              <span className="flex h-8 w-8 items-center justify-center rounded-md border border-amber-300/30 bg-amber-300/10 font-mono text-[11px] font-bold text-amber-300">
+              <span aria-hidden="true" className="text-xl font-semibold leading-none text-ember">
                 Λ
               </span>
-              <span className="text-sm font-extrabold tracking-[0.22em] text-white">
+              <span className="text-sm font-semibold tracking-[-0.01em] text-paper">
                 ALGORHYTHM
               </span>
             </div>
-            <p className="mt-4 text-[13px] leading-relaxed text-white/45">
+            <p className="mt-4 text-[13px] leading-relaxed text-paper/60">
               {FESTIVAL.tagline} The annual technical festival of {FESTIVAL.organisation},{" "}
               {FESTIVAL.city}.
             </p>
-            <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.2em] text-white/25">
+            <p className="mt-4 text-[13px] text-paper/55">
               {FESTIVAL.edition} · {FESTIVAL.dateLabel}
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-10 gap-y-3 sm:grid-cols-3">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-1 sm:grid-cols-3">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 transition hover:text-amber-300"
+                className="flex min-h-11 items-center text-sm text-paper/60 transition hover:text-ember"
               >
                 {item.label}
               </a>
             ))}
-          </div>
+          </nav>
 
-          <div className="flex flex-col gap-2">
-            <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/30">
-              Follow
-            </span>
+          <div className="flex flex-col gap-1">
+            <span className="text-[13px] text-paper/55">Follow</span>
             <a
               href={FESTIVAL.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-white/60 transition hover:text-amber-300"
+              className="inline-flex min-h-11 items-center gap-2 text-sm text-paper/70 transition hover:text-ember"
             >
-              <Instagram className="h-4 w-4" />
+              <Instagram aria-hidden="true" className="h-4 w-4" />
               {FESTIVAL.social.instagramHandle}
             </a>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 font-mono text-[9px] uppercase tracking-[0.18em] text-white/25 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-paper/10 pt-6 text-[13px] text-paper/55 sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 Algorhythm · Technical Council VIT</span>
-          <a href="#top" className="transition hover:text-white/60">
-            Back to airlock ↑
+          <a href="#top" className="inline-flex min-h-11 items-center transition hover:text-paper">
+            Back to the top
           </a>
         </div>
       </div>

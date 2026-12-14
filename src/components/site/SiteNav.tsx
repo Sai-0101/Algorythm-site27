@@ -28,36 +28,30 @@ export default function SiteNav() {
   }, [])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#05070d]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-paper/10 bg-ink/95">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#top" className="group flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-md border border-amber-300/30 bg-amber-300/10 font-mono text-[11px] font-bold text-amber-300">
+        <a href="#top" className="flex items-center gap-3">
+          <span aria-hidden="true" className="text-xl font-semibold leading-none text-ember">
             Λ
           </span>
           <span className="flex flex-col leading-none">
-            <span className="text-sm font-extrabold tracking-[0.22em] text-white">ALGORHYTHM</span>
-            <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.2em] text-white/40">
-              VIT Mumbai · 2026
-            </span>
+            <span className="text-sm font-semibold tracking-[-0.01em] text-paper">ALGORHYTHM</span>
+            <span className="mt-1 text-[11px] text-paper/55">VIT Mumbai · 2026</span>
           </span>
         </a>
 
-        <nav aria-label="Festival sections" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Festival sections" className="hidden items-center gap-6 lg:flex">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
+              aria-current={activeId === item.id ? "true" : undefined}
               className={cn(
-                "relative rounded-full px-3 py-2 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors",
-                activeId === item.id
-                  ? "text-amber-300"
-                  : "text-white/45 hover:text-white/85",
+                "flex min-h-11 items-center text-sm transition-colors",
+                activeId === item.id ? "text-ember" : "text-paper/65 hover:text-paper",
               )}
             >
               {item.label}
-              {activeId === item.id && (
-                <span className="absolute inset-x-3 -bottom-0.5 h-px bg-amber-300/70" />
-              )}
             </a>
           ))}
         </nav>
@@ -65,7 +59,7 @@ export default function SiteNav() {
         <div className="flex items-center gap-2">
           <a
             href="#events"
-            className="hidden rounded-full bg-amber-300 px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#05070d] transition hover:bg-amber-200 sm:inline-flex"
+            className="hidden min-h-11 items-center justify-center bg-ember px-4 py-2 text-sm font-semibold text-[#0a0908] transition hover:bg-emberlight sm:inline-flex"
           >
             Register
           </a>
@@ -74,7 +68,7 @@ export default function SiteNav() {
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/15 text-white/70 transition hover:border-white/30 hover:text-white lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center border border-paper/20 text-paper/75 transition hover:border-paper/40 hover:text-paper lg:hidden"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -84,17 +78,16 @@ export default function SiteNav() {
       {open && (
         <nav
           aria-label="Festival sections"
-          className="border-t border-white/10 bg-[#05070d]/95 px-5 py-3 lg:hidden"
+          className="border-t border-paper/10 bg-ink px-5 py-3 lg:hidden"
         >
-          <ul className="grid grid-cols-2 gap-1">
+          <ul className="grid grid-cols-2 gap-x-4">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-2 rounded-md px-2 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/60 transition hover:bg-white/5 hover:text-amber-300"
+                  className="flex min-h-11 items-center border-b border-paper/[0.07] py-2.5 text-sm text-paper/70 transition hover:text-ember"
                 >
-                  <span className="text-white/25">{item.index}</span>
                   {item.label}
                 </a>
               </li>

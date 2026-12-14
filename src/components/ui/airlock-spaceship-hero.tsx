@@ -10,9 +10,18 @@ export type AirlockTheme = "vacuum" | "ember" | "ice"
 type Palette = { backdrop: string; text: string; muted: string; bar: string }
 
 const PALETTES: Record<AirlockTheme, Palette> = {
-  vacuum: { backdrop: "#05070d", text: "#f2f4f8", muted: "rgba(240,244,248,0.72)", bar: "linear-gradient(90deg, rgba(255,255,255,0.45), rgba(255,255,255,0.95))" },
+  vacuum: { backdrop: "#0a0908", text: "#f4ede1", muted: "rgba(244,237,225,0.78)", bar: "linear-gradient(90deg, rgba(224,112,61,0.5), rgba(244,237,225,0.95))" },
   ember:  { backdrop: "#0d0705", text: "#fdf1e7", muted: "rgba(253,241,231,0.72)", bar: "linear-gradient(90deg, rgba(255,176,102,0.45), rgba(255,214,168,0.95))" },
   ice:    { backdrop: "#04090f", text: "#eaf4ff", muted: "rgba(234,244,255,0.72)", bar: "linear-gradient(90deg, rgba(120,190,255,0.45), rgba(214,236,255,0.95))" },
+}
+
+export interface AirlockStage {
+  id: string
+  /** Scroll progress (0–1) at which the stage starts. */
+  start: number
+  /** Scroll progress (0–1) at which the stage ends. */
+  end: number
+  node: React.ReactNode
 }
 
 export interface AirlockHeroProps {
@@ -32,6 +41,10 @@ export interface AirlockHeroProps {
   theme?: AirlockTheme
   skipLabel?: string
   onNavigate?: (path: string) => void
+  /** Story panels that fade in and out as the frame sequence scrubs. */
+  stages?: AirlockStage[]
+  /** Set to false to turn off the telemetry hotspot and rover easter egg. */
+  showHotspots?: boolean
   className?: string
   style?: React.CSSProperties
 }
@@ -43,15 +56,15 @@ const KEY_STEPS: Record<string, number> = {
   End: Number.MAX_SAFE_INTEGER, Home: Number.MIN_SAFE_INTEGER,
 }
 const CHAPTERS: Array<{ max: number; label: string }> = [
-  { max: 0.11, label: "01 // AIRLOCK DEPRESSURIZATION" },
-  { max: 0.18, label: "02 // LOW EARTH ORBIT EVA" },
-  { max: 0.34, label: "03 // CHANDRAYAAN-3 ORBITAL RELAY" },
-  { max: 0.46, label: "04 // LUNAR TERMINATOR FLYBY" },
-  { max: 0.56, label: "05 // MARS HORIZON APPROACH" },
-  { max: 0.69, label: "06 // JOVIAN ATMOSPHERE & IMPACT" },
-  { max: 0.80, label: "07 // SATURN RING PLANE" },
-  { max: 0.90, label: "08 // URANUS ICE GIANT ORBIT" },
-  { max: 1.01, label: "09 // NEPTUNE DEEP SPACE FRONTIER" },
+  { max: 0.11, label: "Airlock depressurization" },
+  { max: 0.18, label: "Low Earth orbit" },
+  { max: 0.34, label: "Chandrayaan-3 relay" },
+  { max: 0.46, label: "Lunar terminator flyby" },
+  { max: 0.56, label: "Mars approach" },
+  { max: 0.69, label: "Jovian atmosphere" },
+  { max: 0.80, label: "Saturn ring plane" },
+  { max: 0.90, label: "Uranus orbit" },
+  { max: 1.01, label: "Neptune, deep space" },
 ]
 const getChapterLabel = (p: number) =>
   (CHAPTERS.find((c) => p < c.max) ?? CHAPTERS[CHAPTERS.length - 1]).label
@@ -92,7 +105,7 @@ export const SPACE_HOTSPOTS: SpaceHotspot[] = [
       { label: "Shiv Shakti Point Thermal & Sulfur Data", detail: "Confirmed surface sulfur, sparse plasma, and sharp subsurface thermal gradients." },
     ],
     story:
-      "Launched aboard LVM3-M4 from Sriharikota, Chandrayaan-3 traversed 384,400 km to execute a precision autonomous landing on August 23, 2023—showcasing frugal, high-precision deep-space engineering.",
+      "Launched aboard LVM3-M4 from Sriharikota, Chandrayaan-3 traversed 384,400 km to execute a precision autonomous landing on August 23, 2023, which showed frugal, high-precision deep-space engineering.",
     startProgress: 0.18,
     endProgress: 0.33,
     keyframes: [
@@ -168,7 +181,7 @@ export default function AirlockHero({
   desktopFrameExtension   = ".jpg",
   mobileFrameExtension    = ".webp",
   title      = "THE AIRLOCK OPENS",
-  scrollHint = "SCROLL",
+  scrollHint = "Scroll",
   tagline    = "Everything you know fits in one half of the frame.",
   signature  = false,
   scrubDistance = 7800,
@@ -176,6 +189,8 @@ export default function AirlockHero({
   theme      = "vacuum",
   skipLabel  = "Skip intro",
   onNavigate,
+  stages,
+  showHotspots = true,
   className,
   style,
 }: AirlockHeroProps) {
@@ -234,6 +249,11 @@ export default function AirlockHero({
   const chapterRef = useRef<HTMLDivElement>(null)
   const barRef     = useRef<HTMLDivElement>(null)
   const scrimRef   = useRef<HTMLDivElement>(null)
+  const stageRefs  = useRef<Array<HTMLDivElement | null>>([])
+  const stagesRef  = useRef<AirlockStage[] | undefined>(stages)
+  const hotspotsEnabledRef = useRef(showHotspots)
+  useEffect(() => { stagesRef.current = stages }, [stages])
+  useEffect(() => { hotspotsEnabledRef.current = showHotspots }, [showHotspots])
   const releaseRef = useRef<() => void>(() => {})
   const [ready, setReady] = useState(false)
 
@@ -561,7 +581,7 @@ export default function AirlockHero({
       const isMoving   = Math.abs(target - shown) > 0.0005
 
       const chandrayaan = SPACE_HOTSPOTS[0]
-      const hotspotPos  = isLoadedRef.current
+      const hotspotPos  = isLoadedRef.current && hotspotsEnabledRef.current
         ? interpolateHotspot(chandrayaan, vp, isMobile && isPortraitRef.current)
         : null
       const isHotspotActive = activeHotspotIdRef.current === chandrayaan.id && hotspotPos !== null
@@ -645,7 +665,7 @@ export default function AirlockHero({
       }
 
       if (roverRef.current) {
-        if (isLoadedRef.current && vp >= 0.34 && vp <= 0.48) {
+        if (isLoadedRef.current && hotspotsEnabledRef.current && vp >= 0.34 && vp <= 0.48) {
           const roverT = clamp((vp - 0.34) / (0.48 - 0.34), 0, 1)
           const usePortrait = isMobile && isPortraitRef.current
           const cwCss = section.clientWidth || 1
@@ -673,6 +693,25 @@ export default function AirlockHero({
           roverRef.current.style.opacity = "0"
           roverRef.current.style.pointerEvents = "none"
         }
+      }
+
+      // ── Story stages: fade one panel in and out per scroll beat ──────────
+      const stageList = stagesRef.current ?? []
+      for (let i = 0; i < stageList.length; i++) {
+        const el = stageRefs.current[i]
+        if (!el) continue
+        const stage = stageList[i]
+        const fade = Math.min(0.014, (stage.end - stage.start) * 0.3)
+        let alpha = 0
+        if (vp >= stage.start && vp <= stage.end) {
+          const fadeIn  = clamp((vp - stage.start) / fade, 0, 1)
+          const fadeOut = clamp((stage.end - vp) / fade, 0, 1)
+          alpha = Math.min(fadeIn, fadeOut)
+          alpha = alpha * alpha * (3 - 2 * alpha)
+        }
+        el.style.opacity = alpha.toFixed(3)
+        el.style.transform = `translateY(${((1 - alpha) * 18).toFixed(1)}px)`
+        el.style.pointerEvents = alpha > 0.65 ? "auto" : "none"
       }
 
       const tA  = 1 - clamp(vp / 0.16, 0, 1)
@@ -938,14 +977,33 @@ export default function AirlockHero({
         className="absolute inset-0 h-full w-full"
         style={{ opacity: ready ? 1 : 0, transformOrigin: "center center", willChange: "transform", transition: "opacity 0.6s ease" }}
       />
-      <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(5,7,13,0.38), rgba(5,7,13,0) 30%, rgba(5,7,13,0.15) 70%, rgba(5,7,13,0.58))" }} />
-      <div ref={scrimRef} className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse 62% 44% at 50% 50%, rgba(5,7,13,0.68), rgba(5,7,13,0) 72%)" }} />
+      <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(10,9,8,0.4), rgba(10,9,8,0) 30%, rgba(10,9,8,0.16) 70%, rgba(10,9,8,0.62))" }} />
+      <div ref={scrimRef} className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse 62% 44% at 50% 50%, rgba(10,9,8,0.7), rgba(10,9,8,0) 72%)" }} />
+      {/* ── Scroll-driven festival story panels ── */}
+      {stages && stages.length > 0 && (
+        <div className="pointer-events-none absolute inset-0 z-[22]">
+          {stages.map((stage, index) => (
+            <div
+              key={stage.id}
+              className="absolute left-[clamp(12px,4vw,64px)] top-1/2 w-[min(90vw,400px)] -translate-y-1/2"
+            >
+              <div
+                ref={(el) => { stageRefs.current[index] = el }}
+                className="border border-paper/15 bg-ink/95 p-4 text-left sm:p-6"
+                style={{ opacity: 0, transform: "translateY(18px)", willChange: "opacity, transform" }}
+              >
+                {stage.node}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
       <style>{`@keyframes airlock-breathe{0%,100%{transform:scale(1);opacity:.72}50%{transform:scale(1.35);opacity:.22}}@keyframes rover-strobe{0%,100%{opacity:.95;transform:scale(1)}45%{opacity:.35;transform:scale(.82)}75%{opacity:.85;transform:scale(1.12)}}`}</style>
       {/* ── Orbital Light-Anomaly Easter Egg (Moon Dark Limb 0.34–0.48) ── */}
       <button
         ref={roverRef}
         type="button"
-        aria-label="Signal Lock: Lunar Rover Track — Enter Bot Race"
+        aria-label="Signal Lock: Lunar Rover Track · Enter Bot Race"
         onMouseEnter={() => { if (!isTouchDevice) setRoverHovered(true) }}
         onMouseLeave={() => { if (!isTouchDevice) setRoverHovered(false) }}
         onClick={(e) => {
@@ -956,7 +1014,7 @@ export default function AirlockHero({
           }
           triggerRoverWarp()
         }}
-        className="group absolute z-20 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
+        className="group absolute z-20 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-ember"
         style={{
           opacity: 0,
           pointerEvents: "none",
@@ -1021,7 +1079,7 @@ export default function AirlockHero({
           <span className="font-mono text-[9px] tracking-[0.18em] text-amber-200/85 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
             [ SIGNAL LOCK // LUNAR ROVER TRACK ]
           </span>
-          <span className="rounded-full border border-white/20 bg-black/85 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.16em] text-amber-200 shadow-lg backdrop-blur-md">
+          <span className="rounded-full border border-paper/20 bg-black/85 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.16em] text-amber-200 shadow-lg backdrop-blur-md">
             ENTER BOT RACE →
           </span>
         </span>
@@ -1040,7 +1098,7 @@ export default function AirlockHero({
             else activateHotspot("chandrayaan")
           }
         }}
-        className="absolute z-20 flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
+        className="absolute z-20 flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-ember"
         style={{
           opacity: 0,
           pointerEvents: "none",
@@ -1051,17 +1109,17 @@ export default function AirlockHero({
       >
         {/* Slow 2.8s breathing ring */}
         <span
-          className="pointer-events-none absolute h-[22px] w-[22px] rounded-full border border-amber-300/70"
+          className="pointer-events-none absolute h-[22px] w-[22px] rounded-full border border-ember/70"
           style={{ animation: "airlock-breathe 2.8s ease-in-out infinite" }}
         />
         {/* 22px dark obsidian ring + 10px crisp white core */}
-        <span className="pointer-events-none relative flex h-[22px] w-[22px] items-center justify-center rounded-full border border-amber-300/80 bg-black/85 shadow-[0_0_16px_rgba(0,0,0,0.9)]">
+        <span className="pointer-events-none relative flex h-[22px] w-[22px] items-center justify-center rounded-full border border-ember/80 bg-black/85 shadow-[0_0_16px_rgba(0,0,0,0.9)]">
           <span className="h-2.5 w-2.5 rounded-full bg-white" />
         </span>
         {/* Frosted-obsidian tag pill (fades out when card expands) */}
         <span
           className={cn(
-            "pointer-events-none absolute right-[calc(50%+18px)] top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-white/20 bg-black/85 px-2.5 py-1 font-mono text-[10px] tracking-[0.18em] text-amber-200 backdrop-blur-md transition-all duration-200",
+            "pointer-events-none absolute right-[calc(50%+18px)] top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-paper/20 bg-black/85 px-2.5 py-1 font-mono text-[10px] tracking-[0.18em] text-amber-200 backdrop-blur-md transition-all duration-200",
             activeHotspotId === "chandrayaan" ? "scale-95 opacity-0" : "scale-100 opacity-100",
           )}
         >
@@ -1096,7 +1154,7 @@ export default function AirlockHero({
           onClick={(e) => e.stopPropagation()}
           role="dialog"
           aria-label={activeHotspot.title}
-          className="absolute z-30 w-[310px] max-w-[calc(100vw-32px)] rounded-lg border border-white/15 bg-black/80 p-4 text-left text-slate-100 shadow-2xl backdrop-blur-xl transition-all duration-300"
+          className="absolute z-30 w-[310px] max-w-[calc(100vw-32px)] rounded-lg border border-paper/15 bg-black/80 p-4 text-left text-slate-100 shadow-2xl backdrop-blur-xl transition-all duration-300"
           style={{
             fontFamily: SANS,
             left: isTouchDevice
@@ -1108,15 +1166,15 @@ export default function AirlockHero({
             transform: isTouchDevice ? "translateX(-50%)" : undefined,
           }}
         >
-          <p className="mb-1 text-[10px] font-medium tracking-[0.18em] text-amber-300/80" style={{ fontFamily: MONO }}>
+          <p className="mb-1 text-[10px] font-medium tracking-[0.18em] text-ember/80" style={{ fontFamily: MONO }}>
             {activeHotspot.badge}
           </p>
-          <h2 className="mb-3 text-lg font-bold tracking-[0.06em] text-white uppercase">
+          <h2 className="mb-3 text-lg font-bold tracking-[0.06em] text-paper uppercase">
             {activeHotspot.title}
           </h2>
           <ul className="mb-3 space-y-1.5">
             {activeHotspot.features.map((feat) => (
-              <li key={feat.label} className="rounded border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[11px] leading-snug text-slate-200">
+              <li key={feat.label} className="rounded border border-paper/10 bg-paper/[0.03] px-2.5 py-1.5 text-[11px] leading-snug text-slate-200">
                 <span className="font-semibold text-amber-200">{feat.label}: </span>
                 <span className="text-slate-300">{feat.detail}</span>
               </li>
@@ -1132,15 +1190,15 @@ export default function AirlockHero({
           {title}
         </h1>
       </div>
-      <div ref={hintRef} className="pointer-events-none absolute bottom-[clamp(20px,6vh,48px)] left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 transition-opacity duration-[400ms]" style={{ color: palette.muted, fontFamily: SANS, fontSize: "clamp(10px, 1.4vw, 12px)", fontWeight: 600, letterSpacing: "0.3em" }}>
+      <div ref={hintRef} className="pointer-events-none absolute bottom-[clamp(20px,6vh,48px)] left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 transition-opacity duration-[400ms]" style={{ color: palette.muted, fontFamily: SANS, fontSize: "clamp(10px, 1.4vw, 12px)", fontWeight: 600, letterSpacing: "0.06em" }}>
         <span>{scrollHint}</span>
-        <ArrowDown aria-hidden="true" size={18} strokeWidth={1.5} className="animate-bounce" />
+        <ArrowDown aria-hidden="true" size={18} strokeWidth={1.5} />
       </div>
-      <button type="button" onClick={handleSkip} className="absolute left-1/2 top-4 z-10 -translate-x-1/2 rounded-full px-4 py-2 text-xs font-semibold opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" style={{ fontFamily: SANS, color: palette.text, background: "rgba(5,7,13,0.7)", letterSpacing: "0.08em" }}>
+      <button type="button" onClick={handleSkip} className="absolute left-1/2 top-4 z-10 -translate-x-1/2 border border-paper/20 px-4 py-2 text-xs font-semibold opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" style={{ fontFamily: SANS, color: palette.text, background: "rgba(10,9,8,0.72)" }}>
         {skipLabel}
       </button>
-      <div ref={chapterRef} aria-live="off" className="pointer-events-none absolute bottom-[clamp(14px,2.5vw,24px)] left-[clamp(14px,2.5vw,28px)] z-[2] tracking-[0.18em]" style={{ fontFamily: MONO, fontSize: "clamp(10px, 1.1vw, 12px)", color: palette.muted, textShadow: "0 2px 12px rgba(0,0,0,0.75)" }}>
-        01 // AIRLOCK DEPRESSURIZATION
+      <div ref={chapterRef} aria-live="off" className="pointer-events-none absolute bottom-[clamp(14px,2.5vw,24px)] left-[clamp(14px,2.5vw,28px)] z-[2]" style={{ fontFamily: SANS, fontSize: "clamp(11px, 1.1vw, 13px)", letterSpacing: "0.02em", color: palette.muted, textShadow: "0 2px 12px rgba(0,0,0,0.75)" }}>
+        Airlock depressurization
       </div>
       <div className="absolute inset-x-0 bottom-0 h-0.5" style={{ background: "rgba(255,255,255,0.12)" }}>
         <div ref={barRef} className="h-full w-full origin-left" style={{ background: palette.bar, transform: "scaleX(0)" }} />
@@ -1172,39 +1230,30 @@ export default function AirlockHero({
           so wheel/touch events reach the page immediately — no 500ms gap. */}
       {loaderVisible && (
         <div
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-ink"
           style={{
             opacity: isLoaded ? 0 : 1,
             transition: "opacity 0.5s ease",
             // KEY FIX: drop pointer-events instantly when loaded, not after fade
             pointerEvents: isLoaded ? "none" : "all",
-            fontFamily: MONO,
+            fontFamily: SANS,
           }}
           aria-live="polite"
           role="status"
         >
-          <div className="mb-8 h-2 w-2 rounded-full" style={{ background: "rgba(255,255,255,0.6)", animation: "pulse 1.4s ease-in-out infinite" }} />
-          <p className="mb-2" style={{ color: "rgba(255,255,255,0.45)", fontSize: "clamp(9px, 1.2vw, 11px)", letterSpacing: "0.3em", textTransform: "uppercase" }}>
-            Loading high-resolution telemetry...
+          <p className="mb-3" style={{ color: "rgba(255,255,255,0.72)", fontSize: "clamp(12px, 1.5vw, 14px)" }}>
+            Loading {loadProgress}%
           </p>
-          <p className="mb-6" style={{ color: "rgba(255,255,255,0.9)", fontSize: "clamp(14px, 2vw, 20px)", letterSpacing: "0.18em" }}>
-            AIRLOCK SYSTEMS CALIBRATING&nbsp;//&nbsp;{loadProgress}%
-          </p>
-          <div className="w-[clamp(220px,40vw,480px)] overflow-hidden rounded-full" style={{ height: "2px", background: "rgba(255,255,255,0.12)" }}>
+          <div className="w-[clamp(220px,40vw,480px)] overflow-hidden" style={{ height: "2px", background: "rgba(255,255,255,0.12)" }}>
             <div
-              className="h-full origin-left rounded-full"
+              className="h-full origin-left"
               style={{
-                background: "linear-gradient(90deg, rgba(255,255,255,0.4), rgba(255,255,255,0.95))",
+                background: "rgba(255,255,255,0.9)",
                 transform: `scaleX(${loadProgress / 100})`,
                 transition: "transform 0.15s ease-out",
               }}
             />
           </div>
-          <p className="mt-5" style={{ color: "rgba(255,255,255,0.28)", fontSize: "clamp(9px, 1vw, 10px)", letterSpacing: "0.22em" }}>
-            {isTouchDevice
-              ? (isPortrait ? "608×1080 · PORTRAIT" : "1280×720 · LANDSCAPE")
-              : "1920×1080 · WIDESCREEN"}
-          </p>
         </div>
       )}
 

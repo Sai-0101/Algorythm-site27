@@ -53,23 +53,23 @@ export const FACTION_META: Record<
   rebel: {
     name: "The Alliance",
     motto: "Guardians of peace",
-    accent: "text-sky-300 border-sky-400/30 bg-sky-400/[0.06]",
-    badge: "bg-sky-400/15 text-sky-200 border-sky-300/30",
-    dot: "bg-sky-400",
+    accent: "text-[#9bb7c9]",
+    badge: "border-[#9bb7c9]/30 text-[#9bb7c9]",
+    dot: "bg-[#9bb7c9]",
   },
   empire: {
     name: "The Empire",
     motto: "Power unlimited",
-    accent: "text-rose-300 border-rose-400/30 bg-rose-400/[0.06]",
-    badge: "bg-rose-400/15 text-rose-200 border-rose-300/30",
-    dot: "bg-rose-400",
+    accent: "text-[#c9737f]",
+    badge: "border-[#c9737f]/30 text-[#c9737f]",
+    dot: "bg-[#c9737f]",
   },
   neutral: {
     name: "Neutral",
     motto: "Unaffiliated contenders",
-    accent: "text-amber-300 border-amber-400/30 bg-amber-400/[0.06]",
-    badge: "bg-amber-400/15 text-amber-200 border-amber-300/30",
-    dot: "bg-amber-400",
+    accent: "text-[#b8ad98]",
+    badge: "border-[#b8ad98]/30 text-[#b8ad98]",
+    dot: "bg-[#b8ad98]",
   },
 }
 
@@ -205,17 +205,17 @@ export const FAQ: { question: string; answer: string }[] = [
   {
     question: "What is Algorhythm?",
     answer:
-      "Algorhythm is the annual technical festival of Vidyalankar Institute of Technology, Mumbai. The official site calls it VIT's flagship technical extravaganza: a battleground of intellect with competitions in AI/ML, blockchain, robotics, web development and cybersecurity.",
+      "Algorhythm is the annual technical festival of Vidyalankar Institute of Technology, Mumbai. It runs competitions in AI/ML, blockchain, robotics, web development and cybersecurity.",
   },
   {
     question: "When does Algorhythm 2026 take place?",
     answer:
-      "The official countdown targets 28 January 2026 at 09:00 IST. This is the only date and start time published on the site.",
+      "It starts on 28 January 2026 at 09:00 IST.",
   },
   {
     question: "Where is the festival held?",
     answer:
-      "At Vidyalankar Institute of Technology, Mumbai. A street address is not published on the official site.",
+      "At Vidyalankar Institute of Technology, Mumbai. No street address is listed.",
   },
   {
     question: "Which events can I take part in?",
@@ -225,7 +225,7 @@ export const FAQ: { question: string; answer: string }[] = [
   {
     question: "How do I register?",
     answer:
-      "Each event card has a Register button that opens that event's official registration form. Some events use a Google Form, and Codeathon uses a short link.",
+      "Each event card has a Register button that opens that event's registration form. Most forms are Google Forms, and Codeathon uses a short link.",
   },
   {
     question: "What does it cost to enter?",

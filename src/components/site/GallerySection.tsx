@@ -27,34 +27,31 @@ export default function GallerySection() {
   return (
     <section
       id="gallery"
-      className="relative scroll-mt-20 border-t border-white/10 bg-[#05070d] py-20 sm:py-28"
+      className="scroll-mt-20 border-t border-paper/10 py-20 sm:py-28"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          index="05"
-          kicker="Visual archive"
-          title="Mission gallery"
-          description="Twenty moments from the festival floor. Select any frame to open it full size."
+          title="Photos from the festival floor"
+          description="Twenty frames. Select one to open it full size."
         />
 
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {GALLERY.map((item, index) => (
             <button
               key={item.src}
               type="button"
               onClick={() => setOpenIndex(index)}
-              className="group relative aspect-square overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
+              aria-label={`Open ${item.alt}`}
+              className="relative aspect-square overflow-hidden bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
             >
               <img
                 src={item.src}
                 alt={item.alt}
+                width={6000}
+                height={4000}
                 loading="lazy"
-                className="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-[1.05] group-hover:opacity-100"
+                className="h-full w-full object-cover"
               />
-              <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070d]/70 via-transparent to-transparent" />
-              <span className="absolute bottom-2 left-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/60">
-                {String(index + 1).padStart(2, "0")}
-              </span>
             </button>
           ))}
         </div>
@@ -65,14 +62,14 @@ export default function GallerySection() {
           role="dialog"
           aria-modal="true"
           aria-label="Gallery image viewer"
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/92 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/95 p-4"
           onClick={close}
         >
           <button
             type="button"
             onClick={close}
             aria-label="Close gallery"
-            className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-white/40 hover:text-white"
+            className="absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center border border-paper/20 text-paper/80 transition hover:border-paper/50 hover:text-paper"
           >
             <X className="h-4 w-4" />
           </button>
@@ -83,15 +80,17 @@ export default function GallerySection() {
               event.stopPropagation()
               step(-1)
             }}
-            className="absolute left-3 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-white/40 hover:text-white sm:left-6"
+            className="absolute left-3 inline-flex h-11 w-11 items-center justify-center border border-paper/20 text-paper/80 transition hover:border-paper/50 hover:text-paper sm:left-6"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
           <img
             src={GALLERY[openIndex].src}
             alt={GALLERY[openIndex].alt}
+            width={6000}
+            height={4000}
             onClick={(event) => event.stopPropagation()}
-            className="max-h-[85vh] w-auto max-w-full rounded-xl border border-white/10 object-contain"
+            className="max-h-[85vh] w-auto max-w-full border border-paper/10 object-contain"
           />
           <button
             type="button"
@@ -100,12 +99,12 @@ export default function GallerySection() {
               event.stopPropagation()
               step(1)
             }}
-            className="absolute right-3 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-white/40 hover:text-white sm:right-6"
+            className="absolute right-3 inline-flex h-11 w-11 items-center justify-center border border-paper/20 text-paper/80 transition hover:border-paper/50 hover:text-paper sm:right-6"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
-          <span className="absolute bottom-5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
-            {openIndex + 1} / {GALLERY.length}
+          <span className="absolute bottom-5 text-[13px] tabular-nums text-paper/60">
+            {openIndex + 1} of {GALLERY.length}
           </span>
         </div>
       )}

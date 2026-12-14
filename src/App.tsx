@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react"
 import Demo from "./demo"
-import LunarLineFollower from "./pages/LunarLineFollower"
 
 export default function App() {
   const [pathname, setPathname] = useState<string>(() =>
@@ -20,10 +19,6 @@ export default function App() {
     setPathname(to)
     window.scrollTo(0, 0)
   }, [])
-
-  if (pathname === "/events/lunar-line-follower") {
-    return <LunarLineFollower onNavigate={navigate} />
-  }
 
   return <Demo onNavigate={navigate} />
 }
