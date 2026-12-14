@@ -9,7 +9,7 @@ import { LANDSCAPE, PORTRAIT, frameUrl, type FrameSet } from "@/lib/frames"
 // in a worker, so the browser never stalls the scroll to unpack a frame.
 
 const CHAPTERS: Array<{ max: number; label: string }> = [
-  { max: 0.11, label: "Airlock depressurization" },
+  { max: 0.11, label: "Vidyalankar Institute of Technology" },
   { max: 0.18, label: "Low Earth orbit" },
   { max: 0.34, label: "Chandrayaan-3 relay" },
   { max: 0.46, label: "Lunar terminator flyby" },
