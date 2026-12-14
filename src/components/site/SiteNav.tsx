@@ -48,7 +48,7 @@ export default function SiteNav() {
               aria-current={activeId === item.id ? "true" : undefined}
               className={cn(
                 "flex min-h-11 items-center text-sm transition-colors",
-                activeId === item.id ? "text-ember" : "text-paper/65 hover:text-paper",
+                activeId === item.id ? "text-ember hover:text-emberlight" : "text-paper/65 hover:text-paper",
               )}
             >
               {item.label}
