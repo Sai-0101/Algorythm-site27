@@ -40,6 +40,13 @@ export default function AboutSection() {
               </p>
             ))}
           </div>
+
+          <a
+            href="#events"
+            className="mt-8 inline-flex min-h-11 items-center text-[13px] font-medium text-ember underline decoration-ember/40 underline-offset-4 transition hover:decoration-ember"
+          >
+            See the eight events and their entry fees
+          </a>
         </div>
 
         <aside className="lg:col-span-5">

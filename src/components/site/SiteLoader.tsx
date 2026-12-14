@@ -10,6 +10,10 @@ import { activeSet, frameUrl } from "@/lib/frames"
 const CONCURRENCY = 10
 const SAFETY_MS = 15000
 
+// The visitor waits only for the start of the film. The rest of the frames keep
+// loading in the background while the first screen is on display.
+const OPEN_AFTER = 150
+
 export default function SiteLoader() {
   const [progress, setProgress] = useState(0)
   const [leaving, setLeaving] = useState(false)
@@ -17,6 +21,7 @@ export default function SiteLoader() {
 
   useEffect(() => {
     const set = activeSet()
+    const openTarget = Math.min(OPEN_AFTER, set.count)
     const root = document.documentElement
     const previousOverflow = root.style.overflow
     root.style.overflow = "hidden"
@@ -50,10 +55,10 @@ export default function SiteLoader() {
             sincePaint++
             if (sincePaint >= 10 || loaded === set.count) {
               sincePaint = 0
-              if (!cancelled) setProgress(loaded / set.count)
+              if (!cancelled) setProgress(Math.min(loaded, openTarget) / openTarget)
             }
-            if (loaded >= set.count) open()
-            else pump()
+            if (loaded >= openTarget) open()
+            pump()
           })
       }
     }

@@ -39,7 +39,10 @@ export type FactionId = "rebel" | "empire" | "neutral"
 export interface FestivalEvent {
   id: string
   title: string
+  // Two sizes of the same poster: 640x800 for the card and 320x400 for a phone.
   image: string
+  imageSmall: string
+  imageAlt: string
   description: string
   price: string
   faction: FactionId
@@ -78,6 +81,8 @@ export const EVENTS: FestivalEvent[] = [
     id: "1",
     title: "Aqua Surge",
     image: "/posters/aqua.webp",
+    imageSmall: "/posters/aqua-320.webp",
+    imageAlt: "Aqua Surge poster, a water robotics competition at ALGORHYTHM 2026",
     description:
       "Aqua Surge is a water robotics competition that challenges teams to operate a boat-based robot.",
     price: "₹200",
@@ -89,6 +94,8 @@ export const EVENTS: FestivalEvent[] = [
     id: "2",
     title: "Codeathon",
     image: "/posters/codeathon.webp",
+    imageSmall: "/posters/codeathon-320.webp",
+    imageAlt: "Codeathon poster, a coding competition at ALGORHYTHM 2026",
     description:
       "Experience the power of the dark side of programming. Learn advanced algorithms and data structures.",
     price: "₹400",
@@ -99,6 +106,8 @@ export const EVENTS: FestivalEvent[] = [
     id: "3",
     title: "Drone Dynamics",
     image: "/posters/drone.webp",
+    imageSmall: "/posters/drone-320.webp",
+    imageAlt: "Drone Dynamics poster, a racing drone competition at ALGORHYTHM 2026",
     description:
       "Design and build a high-speed, stable racing drone optimized for agility and control.",
     price: "₹350",
@@ -110,6 +119,8 @@ export const EVENTS: FestivalEvent[] = [
     id: "4",
     title: "Robo Kick",
     image: "/posters/kick.webp",
+    imageSmall: "/posters/kick-320.webp",
+    imageAlt: "Robo Kick poster, a robot football competition at ALGORHYTHM 2026",
     description:
       "To design, build, and program autonomous or remotely controlled robots capable of navigating a soccer field, demonstrating technical skills in robotics, teamwork, and strategic thinking to compete in a thrilling, goal-oriented game of soccer. The event aims to foster innovation, creativity, and problem-solving abilities while promoting interest in robotics and engineering among participants.",
     price: "₹350",
@@ -121,6 +132,8 @@ export const EVENTS: FestivalEvent[] = [
     id: "5",
     title: "Maze Maverick",
     image: "/posters/maze.webp",
+    imageSmall: "/posters/maze-320.webp",
+    imageAlt: "Maze Maverick poster, an autonomous maze robot competition at ALGORHYTHM 2026",
     description:
       "In this competition the participant, or team of participants, must design and build an autonomous robotic “mouse” capable of traversing a maze of standard dimensions from a specified corner to the other corner in the shortest time possible.",
     price: "₹200",
@@ -132,6 +145,8 @@ export const EVENTS: FestivalEvent[] = [
     id: "6",
     title: "Mech Velocity",
     image: "/posters/mech.webp",
+    imageSmall: "/posters/mech-320.webp",
+    imageAlt: "Mech Velocity poster, a robot course competition at ALGORHYTHM 2026",
     description:
       "The objectives are to build a fast, reliable, and agile robot capable of navigating a challenging course autonomously or remotely. Key goals include optimizing navigation, ensuring durability, and incorporating innovative sensors and technologies for real-time decision-making. Teams should also focus on efficiency, adaptability to changing conditions, and adherence to safety and competition rules. Additionally, creative design and strong teamwork are essential for achieving a competitive edge.",
     price: "₹350",
@@ -143,6 +158,8 @@ export const EVENTS: FestivalEvent[] = [
     id: "7",
     title: "Path Blitz",
     image: "/posters/path.webp",
+    imageSmall: "/posters/path-320.webp",
+    imageAlt: "Path Blitz poster, a line follower robot competition at ALGORHYTHM 2026",
     description:
       "The objective of PATH BLITZ is to design and build a fast, precise, and reliable autonomous line follower robot capable of accurately detecting and following a predefined line path on the arena. Teams are expected to optimize sensor calibration, control algorithms, and mechanical stability to complete the track in the least possible time without human intervention. Emphasis is placed on accuracy, consistency, smooth motion, and adherence to all safety and competition rules. Innovation in sensing and control strategies is encouraged to gain a competitive edge.",
     price: "₹200",
@@ -154,6 +171,8 @@ export const EVENTS: FestivalEvent[] = [
     id: "8",
     title: "Steel Striker",
     image: "/posters/steel.webp",
+    imageSmall: "/posters/steel-320.webp",
+    imageAlt: "Steel Striker poster, a robot battle competition at ALGORHYTHM 2026",
     description:
       "To design and construct autonomous or remotely controlled robots that can compete in a head-to-head battle to push their opponent out of a designated arena (the “dohyo”). The event aims to encourage creativity, engineering skills, and strategic problem-solving while fostering a spirit of innovation, teamwork, and sportsmanship in robotics enthusiasts.",
     price: "₹300",
@@ -193,13 +212,14 @@ export const COMMITTEE: CommitteeContact[] = [
   },
 ]
 
-export const GALLERY: { src: string; alt: string }[] = Array.from(
-  { length: 20 },
-  (_, i) => ({
-    src: `/gallery/g${i + 1}.webp`,
-    alt: `Algorhythm festival moment ${i + 1}`,
-  }),
-)
+// Three sizes per photo: 400 and 800 for the grid, 1600 for the full view.
+export const GALLERY: { src: string; srcSmall: string; srcLarge: string; alt: string }[] =
+  Array.from({ length: 20 }, (_, i) => ({
+    src: `/gallery/g${i + 1}-800.webp`,
+    srcSmall: `/gallery/g${i + 1}-400.webp`,
+    srcLarge: `/gallery/g${i + 1}-1600.webp`,
+    alt: `ALGORHYTHM festival photo ${i + 1}`,
+  }))
 
 export const FAQ: { question: string; answer: string }[] = [
   {
@@ -244,6 +264,19 @@ export interface NavItem {
   label: string
   index: string
 }
+
+// The footer uses longer anchor text than the top bar, so a search engine can
+// read what each section holds from the link alone.
+export const FOOTER_LINKS: NavItem[] = [
+  { id: "about", label: "About ALGORHYTHM 2026", index: "01" },
+  { id: "events", label: "Events and entry fees", index: "02" },
+  { id: "factions", label: "Alliance and Empire factions", index: "03" },
+  { id: "schedule", label: "Date, time and venue", index: "04" },
+  { id: "gallery", label: "Festival photos", index: "05" },
+  { id: "committee", label: "Technical Council contacts", index: "06" },
+  { id: "faq", label: "Festival FAQ", index: "07" },
+  { id: "contact", label: "Contact and registration", index: "08" },
+]
 
 export const NAV_ITEMS: NavItem[] = [
   { id: "about", label: "About", index: "01" },

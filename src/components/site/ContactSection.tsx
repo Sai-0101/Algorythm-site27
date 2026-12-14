@@ -1,5 +1,5 @@
 import { Instagram } from "lucide-react"
-import { COMMITTEE, EVENTS, FESTIVAL, NAV_ITEMS } from "@/content/algorhythm"
+import { COMMITTEE, EVENTS, FESTIVAL, FOOTER_LINKS } from "@/content/algorhythm"
 import SectionHeading from "./SectionHeading"
 
 export function ContactSection() {
@@ -117,8 +117,8 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-1 sm:grid-cols-3">
-            {NAV_ITEMS.map((item) => (
+          <nav aria-label="Footer" className="grid grid-cols-1 gap-x-10 gap-y-1 sm:grid-cols-2">
+            {FOOTER_LINKS.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}

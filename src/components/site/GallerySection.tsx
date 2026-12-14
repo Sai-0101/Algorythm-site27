@@ -46,10 +46,13 @@ export default function GallerySection() {
             >
               <img
                 src={item.src}
+                srcSet={`${item.srcSmall} 400w, ${item.src} 800w`}
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                 alt={item.alt}
-                width={6000}
-                height={4000}
+                width={800}
+                height={533}
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </button>
@@ -85,10 +88,11 @@ export default function GallerySection() {
             <ChevronLeft className="h-5 w-5" />
           </button>
           <img
-            src={GALLERY[openIndex].src}
+            src={GALLERY[openIndex].srcLarge}
             alt={GALLERY[openIndex].alt}
-            width={6000}
-            height={4000}
+            width={1600}
+            height={1067}
+            decoding="async"
             onClick={(event) => event.stopPropagation()}
             className="max-h-[85vh] w-auto max-w-full border border-paper/10 object-contain"
           />

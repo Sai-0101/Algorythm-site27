@@ -13,10 +13,13 @@ function EventCard({ event }: { event: FestivalEvent }) {
       <div className="aspect-[4/5] w-full overflow-hidden bg-surface">
         <img
           src={event.image}
-          alt={`${event.title} poster`}
-          width={3375}
-          height={4219}
+          srcSet={`${event.imageSmall} 320w, ${event.image} 640w`}
+          sizes="(min-width: 1280px) 300px, (min-width: 1024px) 24vw, (min-width: 640px) 46vw, 92vw"
+          alt={event.imageAlt}
+          width={640}
+          height={800}
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover"
         />
       </div>

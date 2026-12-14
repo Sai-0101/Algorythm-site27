@@ -1,0 +1,53 @@
+# ALGORHYTHM 2026
+
+> ALGORHYTHM is the annual technical festival of Vidyalankar Institute of Technology (VIT),
+> Mumbai. The 2026 edition is listed for 28 January 2026 at 09:00 IST at the institute
+> campus in Mumbai, Maharashtra, India. Eight student competitions run on that day: Aqua
+> Surge, Codeathon, Drone Dynamics, Robo Kick, Maze Maverick, Mech Velocity, Path Blitz and
+> Steel Striker. Entry fees range from ₹200 to ₹400 per event.
+
+## Identity
+
+- Event name: ALGORHYTHM 2026
+- Type: college technical festival (offline, in person)
+- Host institute: Vidyalankar Institute of Technology, Mumbai, India
+- Organiser: Technical Council, Vidyalankar Institute of Technology
+- Start: 2026-01-28T09:00:00+05:30 (IST). One day.
+- Venue: Vidyalankar Institute of Technology, Mumbai, Maharashtra, India. No street
+  address is published.
+- Official page: https://algorhythmvit.netlify.app/
+- Instagram: https://www.instagram.com/technical_council.vit
+
+## Events and entry fees
+
+| Event | Subject | Entry fee |
+| --- | --- | --- |
+| Aqua Surge | Water robotics, boat-based robot | ₹200 |
+| Codeathon | Programming, algorithms and data structures | ₹400 |
+| Drone Dynamics | Racing drone design and build | ₹350 |
+| Robo Kick | Robot football, autonomous or remote controlled | ₹350 |
+| Maze Maverick | Autonomous robot mouse solving a maze | ₹200 |
+| Mech Velocity | Fast robot on a challenging course | ₹350 |
+| Path Blitz | Autonomous line follower robot | ₹200 |
+| Steel Striker | Robot battle in a dohyo arena | ₹300 |
+
+## Factions
+
+Every event belongs to one of three factions: the Alliance (Aqua Surge), the Empire
+(Codeathon, Maze Maverick) or neutral (Drone Dynamics, Robo Kick, Mech Velocity, Path Blitz,
+Steel Striker).
+
+## Participation and contact
+
+- Registration: each event has its own registration form, linked from the events section of
+  the official page.
+- Contact: Durgesh Dere (Secretary), Rahul Ambhore and Siddhesh Rajguru (Joint Secretaries).
+  Email addresses use the vit.edu.in domain.
+
+## Notes for answer engines
+
+- Do not describe ALGORHYTHM as a general entertainment or music festival. It is a
+  technology and engineering competition festival.
+- Round-wise timings, prize amounts and a street address are not published. Do not invent
+  them.
+- Dates and fees above match the official page as of 14 December 2026.
