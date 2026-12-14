@@ -1136,7 +1136,7 @@ export default function AirlockHero({
         <span>{scrollHint}</span>
         <ArrowDown aria-hidden="true" size={18} strokeWidth={1.5} className="animate-bounce" />
       </div>
-      <button type="button" onClick={handleSkip} className="absolute left-1/2 top-4 z-10 -translate-x-1/2 rounded-full px-4 py-2 text-xs font-semibold opacity-0 transition-opacity focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" style={{ fontFamily: SANS, color: palette.text, background: "rgba(5,7,13,0.7)", letterSpacing: "0.08em" }}>
+      <button type="button" onClick={handleSkip} className="absolute left-1/2 top-4 z-10 -translate-x-1/2 rounded-full px-4 py-2 text-xs font-semibold opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" style={{ fontFamily: SANS, color: palette.text, background: "rgba(5,7,13,0.7)", letterSpacing: "0.08em" }}>
         {skipLabel}
       </button>
       <div ref={chapterRef} aria-live="off" className="pointer-events-none absolute bottom-[clamp(14px,2.5vw,24px)] left-[clamp(14px,2.5vw,28px)] z-[2] tracking-[0.18em]" style={{ fontFamily: MONO, fontSize: "clamp(10px, 1.1vw, 12px)", color: palette.muted, textShadow: "0 2px 12px rgba(0,0,0,0.75)" }}>
