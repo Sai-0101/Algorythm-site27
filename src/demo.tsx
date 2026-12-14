@@ -10,29 +10,32 @@ import GallerySection from "@/components/site/GallerySection"
 import CommitteeSection from "@/components/site/CommitteeSection"
 import FaqSection from "@/components/site/FaqSection"
 import { ContactSection, SiteFooter } from "@/components/site/ContactSection"
+import { CursorStage } from "@/components/ui/motion-cursor"
 
 export default function Demo({ onNavigate }: { onNavigate?: (path: string) => void }) {
   void onNavigate
 
   return (
-    <main id="top" className="relative min-h-screen w-full bg-ink text-paper">
-      <FrameBackdrop />
+    <CursorStage>
+      <main id="top" className="relative min-h-screen w-full bg-ink text-paper">
+        <FrameBackdrop />
 
-      <div className="relative z-10">
-        <SiteHero />
-        <SiteNav />
-        <AboutSection />
-        <EventsSection />
-        <FactionsSection />
-        <ScheduleSection />
-        <GallerySection />
-        <CommitteeSection />
-        <FaqSection />
-        <ContactSection />
-        <SiteFooter />
-      </div>
+        <div className="relative z-10">
+          <SiteHero />
+          <SiteNav />
+          <AboutSection />
+          <EventsSection />
+          <FactionsSection />
+          <ScheduleSection />
+          <GallerySection />
+          <CommitteeSection />
+          <FaqSection />
+          <ContactSection />
+          <SiteFooter />
+        </div>
 
-      <SiteLoader />
-    </main>
+        <SiteLoader />
+      </main>
+    </CursorStage>
   )
 }

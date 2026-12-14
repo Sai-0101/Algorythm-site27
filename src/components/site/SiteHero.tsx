@@ -15,6 +15,7 @@ export default function SiteHero() {
 
       <h1
         id="hero-title"
+        data-cursor-text
         className="mt-3 text-[clamp(2.75rem,11vw,7rem)] font-semibold leading-[0.88] tracking-[-0.035em] text-paper"
       >
         {FESTIVAL.name}
@@ -27,12 +28,14 @@ export default function SiteHero() {
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <a
           href="#events"
+          data-magnetic
           className="inline-flex min-h-11 items-center bg-ember px-5 py-2.5 text-sm font-semibold text-[#0a0908] transition hover:bg-emberlight"
         >
           See the eight events
         </a>
         <a
           href="#about"
+          data-magnetic
           className="inline-flex min-h-11 items-center border border-paper/25 px-5 py-2.5 text-sm font-medium text-paper transition hover:border-paper/50"
         >
           About the fest
