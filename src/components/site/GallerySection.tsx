@@ -1,44 +1,19 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react"
+import { useCallback, useEffect, useState } from "react"
+import { ChevronLeft, ChevronRight, X } from "lucide-react"
 import { GALLERY } from "@/content/algorhythm"
-import PolaroidLineCarousel, { pad2, type Slide } from "@/components/ui/polaroid-line-carousel"
+import ParallaxUnfurlingGallery, {
+  type GalleryPhoto,
+} from "@/components/ui/3d-parallax-unfurling-gallery"
 import SectionHeading from "./SectionHeading"
 
+const photos: GalleryPhoto[] = GALLERY.map((item, index) => ({
+  src: item.src,
+  alt: item.alt,
+  index,
+}))
+
 export default function GallerySection() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [scrollProgress, setScrollProgress] = useState(0)
   const [openIndex, setOpenIndex] = useState<number | null>(null)
-
-  useEffect(() => {
-    const update = () => {
-      const el = sectionRef.current
-      if (!el) return
-      const rect = el.getBoundingClientRect()
-      const pinDistance = Math.max(1, el.offsetHeight - window.innerHeight)
-      const progress = Math.min(1, Math.max(0, -rect.top / pinDistance))
-      setScrollProgress(progress)
-    }
-
-    update()
-    window.addEventListener("scroll", update, { passive: true })
-    window.addEventListener("resize", update, { passive: true })
-    return () => {
-      window.removeEventListener("scroll", update)
-      window.removeEventListener("resize", update)
-    }
-  }, [])
-
-  const slides: Slide[] = useMemo(
-    () =>
-      GALLERY.map((item, i) => ({
-        image: item.src,
-        title: `Frame ${pad2(i + 1)}`,
-        caption: item.alt,
-        alt: item.alt,
-      })),
-    [],
-  )
 
   const close = useCallback(() => setOpenIndex(null), [])
   const step = useCallback((delta: number) => {
@@ -59,45 +34,15 @@ export default function GallerySection() {
   }, [openIndex, close, step])
 
   return (
-    <section
-      id="gallery"
-      ref={sectionRef}
-      data-scroll-pin="true"
-      className="relative scroll-mt-20 border-t border-paper/10"
-      style={{ minHeight: "360vh" }}
-    >
-      <div className="sticky top-0 flex min-h-screen flex-col justify-center py-16 sm:py-20">
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading
-              title="Photos from the festival floor"
-              description="Twenty frames. Scroll down to browse the line, or drag and click."
-            />
-            <button
-              type="button"
-              onClick={() => setOpenIndex(activeIndex)}
-              className="inline-flex items-center gap-2 border border-paper/15 bg-surface px-4 py-2.5 text-xs font-medium uppercase tracking-widest text-paper/80 transition hover:border-paper/40 hover:text-paper"
-            >
-              <Expand className="h-3.5 w-3.5" aria-hidden="true" />
-              View full size
-            </button>
-          </div>
-        </div>
-
-        <PolaroidLineCarousel
-          slides={slides}
-          height="clamp(440px, 64vh, 600px)"
-          cardWidth={280}
-          autoplay={0}
-          scrollProgress={scrollProgress}
-          background="transparent"
-          ink="#f4ede1"
-          string="rgba(244, 237, 225, 0.28)"
-          onChange={setActiveIndex}
-          ariaLabel="Festival photos polaroid line carousel"
-          className="mt-6"
+    <div id="gallery" className="scroll-mt-20 border-t border-paper/10 pt-20 sm:pt-28">
+      <div className="mx-auto w-full max-w-7xl px-5 pb-10 sm:px-8">
+        <SectionHeading
+          title="Photos from the festival floor"
+          description="Twenty frames. Scroll through to unfurl the gallery, or select any photo to open it full size."
         />
       </div>
+
+      <ParallaxUnfurlingGallery photos={photos} onSelect={setOpenIndex} />
 
       {openIndex !== null && (
         <div
@@ -151,6 +96,6 @@ export default function GallerySection() {
           </span>
         </div>
       )}
-    </section>
+    </div>
   )
 }
