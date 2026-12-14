@@ -48,7 +48,8 @@ export default function SiteNav() {
               aria-current={activeId === item.id ? "true" : undefined}
               className={cn(
                 "flex min-h-11 items-center text-sm transition-colors",
-                activeId === item.id ? "text-ember" : "text-paper/65 hover:text-paper",
+                activeId === item.id ? "text-ember hover:text-orange-300" : "text-paper/65 hover:text-paper",
+
               )}
             >
               {item.label}
@@ -59,7 +60,7 @@ export default function SiteNav() {
         <div className="flex items-center gap-2">
           <a
             href="#events"
-            className="hidden min-h-11 items-center justify-center bg-ember px-4 py-2 text-sm font-semibold text-[#0a0908] transition hover:bg-emberlight sm:inline-flex"
+            className="hidden min-h-11 items-center justify-center bg-ember px-4 py-2 text-sm font-semibold text-[#0a0908] transition hover:bg-emberlight sm:inline-flex "
           >
             Register
           </a>
