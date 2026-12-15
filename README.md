@@ -93,14 +93,14 @@ The `Project status automation` workflow updates a GitHub Projects v2 `Status` f
 | Trigger | Status |
 | --- | --- |
 | Issue added to the project | Backlog |
-| Issue assigned | Ready |
-| Pull request linked to an issue | In Review |
+| Issue assigned | Todo |
+| Pull request linked to an issue | In Progress |
 | Linked pull request merged | Done |
 | Issue closed | Done |
 
-Configure the repository variable `PROJECT_NUMBER` with the project number from its URL. Set `PROJECT_OWNER` to the project owner's GitHub login when it differs from the repository owner. Add a `PROJECTS_TOKEN` Actions secret containing a token that can read the repository and edit the project. The project must have a single-select field named `Status` with the options above. The workflow can add an issue to the project when an assignment or linked pull request arrives before the project item exists.
+Configure the repository variable `PROJECT_NUMBER` with the project number from its URL. Set `PROJECT_OWNER` to the project owner's GitHub login when it differs from the repository owner. Add a `PROJECTS_TOKEN` Actions secret containing a token that can read the repository and edit the project. The project must have a single-select field named `Status` with the options `Backlog`, `Todo`, `In Progress`, and `Done`. The workflow can add an issue to the project when an assignment or linked pull request arrives before the project item exists.
 
-GitHub exposes issue-to-PR links through closing references (for example, `Fixes #123`). Use that syntax in the pull request description for the `In Review` and merged transitions to apply to the issue.
+GitHub exposes issue-to-PR links through closing references (for example, `Fixes #123`). Use that syntax in the pull request description for the `In Progress` and merged transitions to apply to the issue.
 
 ## License
 
