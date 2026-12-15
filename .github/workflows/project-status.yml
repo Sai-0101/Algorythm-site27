@@ -58,6 +58,12 @@ jobs:
                 : context.payload.action === 'closed' ? 'Done'
                 : 'Todo';
               await setStatus(issue.node_id, status);
+              // Project auto-add rules can set Todo after the issue event runs.
+              // Reapply Backlog once those asynchronous rules have had time to finish.
+              if (context.payload.action === 'opened') {
+                await new Promise(resolve => setTimeout(resolve, 20000));
+                await setStatus(issue.node_id, 'Backlog');
+              }
             } else if (event === 'pull_request') {
               const pr = context.payload.pull_request;
               if (context.payload.action === 'closed' && pr.merged) {
@@ -65,6 +71,6 @@ jobs:
                 for (const issue of linked.node.closingIssuesReferences.nodes) await setStatus(issue.id, 'Done');
               } else if (context.payload.action !== 'closed') {
                 const linked = await graphql(`query($id:ID!){node(id:$id){... on PullRequest{closingIssuesReferences(first:50){nodes{id}}}}}`, {id: pr.node_id});
-                for (const issue of linked.node.closingIssuesReferences.nodes) await setStatus(issue.id, 'In Progress');
+                for (const issue of linked.node.closingIssuesReferences.nodes) await setStatus(issue.id, 'Needs review');
               }
             }
