@@ -86,6 +86,22 @@ Contributions are welcome! Please read [`CONTRIBUTING.md`](./CONTRIBUTING.md) an
 
 If you discover a security vulnerability, please follow the instructions in [`SECURITY.md`](./SECURITY.md).
 
+## Project status automation
+
+The `Project status automation` workflow updates a GitHub Projects v2 `Status` field:
+
+| Trigger | Status |
+| --- | --- |
+| Issue added to the project | Backlog |
+| Issue assigned | Ready |
+| Pull request linked to an issue | In Review |
+| Linked pull request merged | Done |
+| Issue closed | Done |
+
+Configure the repository variable `PROJECT_NUMBER` with the project number from its URL. Set `PROJECT_OWNER` to the project owner's GitHub login when it differs from the repository owner. Add a `PROJECTS_TOKEN` Actions secret containing a token that can read the repository and edit the project. The project must have a single-select field named `Status` with the options above. The workflow can add an issue to the project when an assignment or linked pull request arrives before the project item exists.
+
+GitHub exposes issue-to-PR links through closing references (for example, `Fixes #123`). Use that syntax in the pull request description for the `In Review` and merged transitions to apply to the issue.
+
 ## License
 
 This project is licensed under the MIT License — see [`LICENSE`](./LICENSE) for details.

@@ -1,0 +1,72 @@
+name: Project status automation
+
+on:
+  projects_v2_item:
+    types: [created]
+  issues:
+    types: [assigned, closed]
+  pull_request:
+    types: [opened, edited, reopened, ready_for_review, closed]
+
+permissions:
+  contents: read
+
+jobs:
+  update-status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update project status
+        uses: actions/github-script@v7
+        env:
+          PROJECT_OWNER: ${{ vars.PROJECT_OWNER }}
+          PROJECT_NUMBER: ${{ vars.PROJECT_NUMBER }}
+          PROJECTS_TOKEN: ${{ secrets.PROJECTS_TOKEN }}
+        with:
+          github-token: ${{ secrets.PROJECTS_TOKEN || github.token }}
+          script: |
+            const owner = process.env.PROJECT_OWNER || context.repo.owner;
+            const number = Number(process.env.PROJECT_NUMBER);
+            if (!number) throw new Error('Set the repository variable PROJECT_NUMBER.');
+            if (!process.env.PROJECTS_TOKEN) throw new Error('Set the PROJECTS_TOKEN secret with permission to edit Projects.');
+
+            const graphql = (query, variables) => github.graphql(query, variables);
+            const ownerType = context.payload.repository?.owner?.type === 'User' ? 'user' : 'organization';
+            const projectQuery = ownerType === 'user'
+              ? `query($owner:String!,$number:Int!){user(login:$owner){projectV2(number:$number){id fields(first:50){nodes{... on ProjectV2SingleSelectField{id name options{id name}}}}}}}`
+              : `query($owner:String!,$number:Int!){organization(login:$owner){projectV2(number:$number){id fields(first:50){nodes{... on ProjectV2SingleSelectField{id name options{id name}}}}}}}`;
+            const projectData = await graphql(projectQuery, { owner, number });
+            const project = projectData[ownerType]?.projectV2;
+            if (!project) throw new Error(`Could not find Projects v2 project #${number} for ${owner}.`);
+            const statusField = project.fields.nodes.find(field => field.name === 'Status');
+            if (!statusField) throw new Error('The project needs a single-select field named Status.');
+
+            async function setStatus(contentId, status) {
+              if (!contentId) return;
+              let items = await graphql(`query($project:ID!){node(id:$project){... on ProjectV2{items(first:100){nodes{id content{... on Issue{id} ... on PullRequest{id}}}}}}}`, {project: project.id});
+              let item = items.node.items.nodes.find(entry => entry.content?.id === contentId);
+              if (!item) {
+                const added = await graphql(`mutation($project:ID!,$content:ID!){addProjectV2ItemById(input:{projectId:$project,contentId:$content}){item{id}}}`, {project: project.id, content: contentId});
+                item = added.addProjectV2ItemById.item;
+              }
+              const option = statusField.options.find(option => option.name === status);
+              if (!option) throw new Error(`Status option "${status}" is missing from the project.`);
+              await graphql(`mutation($project:ID!,$item:ID!,$field:ID!,$option:String!){updateProjectV2ItemFieldValue(input:{projectId:$project,itemId:$item,fieldId:$field,value:{singleSelectOptionId:$option}}){projectV2Item{id}}}`, {project: project.id, item: item.id, field: statusField.id, option: option.id});
+            }
+
+            const event = context.eventName;
+            if (event === 'projects_v2_item') {
+              const item = context.payload.projects_v2_item;
+              if (item?.content_node_id) await setStatus(item.content_node_id, 'Backlog');
+            } else if (event === 'issues') {
+              const issue = context.payload.issue;
+              await setStatus(issue.node_id, context.payload.action === 'closed' ? 'Done' : 'Ready');
+            } else if (event === 'pull_request') {
+              const pr = context.payload.pull_request;
+              if (context.payload.action === 'closed' && pr.merged) {
+                const linked = await graphql(`query($id:ID!){node(id:$id){... on PullRequest{closingIssuesReferences(first:50){nodes{id}}}}}`, {id: pr.node_id});
+                for (const issue of linked.node.closingIssuesReferences.nodes) await setStatus(issue.id, 'Done');
+              } else if (context.payload.action !== 'closed') {
+                const linked = await graphql(`query($id:ID!){node(id:$id){... on PullRequest{closingIssuesReferences(first:50){nodes{id}}}}}`, {id: pr.node_id});
+                for (const issue of linked.node.closingIssuesReferences.nodes) await setStatus(issue.id, 'In Review');
+              }
+            }
