@@ -92,7 +92,7 @@ The `Project status automation` workflow updates a GitHub Projects v2 `Status` f
 
 | Trigger | Status |
 | --- | --- |
-| Issue added to the project | Backlog |
+| Issue opened | Backlog (the workflow adds it to the project if needed) |
 | Issue assigned | Todo |
 | Pull request linked to an issue | In Progress |
 | Linked pull request merged | Done |

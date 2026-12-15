@@ -1,10 +1,8 @@
 name: Project status automation
 
 on:
-  projects_v2_item:
-    types: [created]
   issues:
-    types: [assigned, closed]
+    types: [opened, assigned, closed]
   pull_request:
     types: [opened, edited, reopened, ready_for_review, closed]
 
@@ -54,12 +52,12 @@ jobs:
             }
 
             const event = context.eventName;
-            if (event === 'projects_v2_item') {
-              const item = context.payload.projects_v2_item;
-              if (item?.content_node_id) await setStatus(item.content_node_id, 'Backlog');
-            } else if (event === 'issues') {
+            if (event === 'issues') {
               const issue = context.payload.issue;
-              await setStatus(issue.node_id, context.payload.action === 'closed' ? 'Done' : 'Todo');
+              const status = context.payload.action === 'opened' ? 'Backlog'
+                : context.payload.action === 'closed' ? 'Done'
+                : 'Todo';
+              await setStatus(issue.node_id, status);
             } else if (event === 'pull_request') {
               const pr = context.payload.pull_request;
               if (context.payload.action === 'closed' && pr.merged) {
