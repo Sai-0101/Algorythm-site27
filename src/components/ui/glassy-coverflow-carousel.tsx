@@ -164,11 +164,7 @@ export default function GlassyCarousel({
     >
       <style>{styles}</style>
       <div className="gc-atmosphere" aria-hidden="true" />
-      <header className="gc-header">
-        <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-paper/55">
-          ALGORHYTHM · 2026
-        </span>
-      </header>
+
       <div
         className="gc-stage"
         ref={stage}
@@ -225,10 +221,8 @@ export default function GlassyCarousel({
         })}
       </div>
       <div className="gc-bottom">
-        <div className="gc-active-info" aria-live="polite" aria-atomic="true">
-          <h2>{active.title}</h2>
-          <p>{active.subtitle}</p>
-        </div>
+
+
         <div className="gc-dock" role="group" aria-label="Event carousel controls">
           <span className="gc-position" aria-hidden="true">
             <span>{String(activeIndex + 1).padStart(2, "0")}</span><span>/</span><span>{String(items.length).padStart(2, "0")}</span>

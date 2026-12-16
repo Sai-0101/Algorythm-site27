@@ -24,6 +24,7 @@ export default function EventsSection() {
         <SectionHeading
           title="The 2026 event roster"
           description="Select an event poster to read its details and open the registration form."
+
         />
       </div>
 
@@ -44,9 +45,7 @@ export default function EventsSection() {
         } as CSSProperties}
       />
 
-      <p className="mx-auto mt-6 max-w-7xl px-5 text-sm text-paper/55 sm:px-8">
-        Entry fees range from ₹200 to ₹400 per event.
-      </p>
+
     </section>
   )
 }
