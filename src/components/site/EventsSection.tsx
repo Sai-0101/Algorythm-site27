@@ -24,7 +24,6 @@ export default function EventsSection() {
         <SectionHeading
           title="The 2026 event roster"
           description="Select an event poster to read its details and open the registration form."
-
         />
       </div>
 
@@ -44,8 +43,6 @@ export default function EventsSection() {
           "--gc-primary-ink": "#0a0908",
         } as CSSProperties}
       />
-
-
     </section>
   )
 }
