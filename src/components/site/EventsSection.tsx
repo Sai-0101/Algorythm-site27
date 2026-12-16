@@ -43,10 +43,6 @@ export default function EventsSection() {
           "--gc-primary-ink": "#0a0908",
         } as CSSProperties}
       />
-
-      <p className="mx-auto mt-6 max-w-7xl px-5 text-sm text-paper/55 sm:px-8">
-        Entry fees range from ₹200 to ₹400 per event.
-      </p>
     </section>
   )
 }
